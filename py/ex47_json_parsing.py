@@ -17,16 +17,21 @@
 # &lon={lon}
 # 대신 q=도시
 # &appid={API key}
-# baff8f3c6cbc28a4024e336599de28c4
-# >> https://api.openweathermap.org/data/2.5/weather?q=seoul&appid=baff8f3c6cbc28a4024e336599de28c4
+# >> https://api.openweathermap.org/data/2.5/weather?q=seoul&appid={API key}
 
 
+import os
 from http.client import HTTPSConnection
 from json import loads
 
 
+# API 키는 코드에 쓰지 않고 환경변수에서 읽어옴
+API_KEY = os.environ.get("OPENWEATHER_API_KEY")
+if not API_KEY:
+    raise SystemExit("환경변수 OPENWEATHER_API_KEY 가 설정되어 있지 않습니다.")
+
 hc = HTTPSConnection("api.openweathermap.org")
-hc.request("GET", "/data/2.5/weather?q=seoul&appid=baff8f3c6cbc28a4024e336599de28c4")
+hc.request("GET", f"/data/2.5/weather?q=seoul&appid={API_KEY}")
 res_body = hc.getresponse().read()
 # print(res_body.decode())
 hc.close()

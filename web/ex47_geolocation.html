@@ -21,7 +21,7 @@
                 // $("h1").text(locc.coords.latitude + ", " + locc.coords.longitude);
                 // JSON에 쓸 수 있는 약식 AJAX (XML불가능)
                 $.getJSON(
-                    "https://api.openweathermap.org/data/2.5/weather?lat=" + locc.coords.latitude + "&lon=" + locc.coords.longitude + "&appid=baff8f3c6cbc28a4024e336599de28c4&units=metric&lang=kr",
+                    "https://api.openweathermap.org/data/2.5/weather?lat=" + locc.coords.latitude + "&lon=" + locc.coords.longitude + "&appid=YOUR_API_KEY&units=metric&lang=kr",
 
                     function (locwat) {
                         $("#desc").text(locwat.weather[0].description);
